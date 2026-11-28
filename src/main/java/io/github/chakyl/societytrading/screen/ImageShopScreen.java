@@ -295,14 +295,14 @@ public class ImageShopScreen extends AbstractContainerScreen<ImageShopMenu> {
      *
      * @param pMouseX the X coordinate of the mouse.
      * @param pMouseY the Y coordinate of the mouse.
-     * @param pDelta  the scrolling delta.
      * @return {@code true} if the event is consumed, {@code false} otherwise.
      */
-    public boolean mouseScrolled(double pMouseX, double pMouseY, double pDelta) {
+    @Override
+    public boolean mouseScrolled(double pMouseX, double pMouseY, double pScrollX, double pScrollY) {
         int i = this.menu.getOffers().size();
         if (this.canScroll(i)) {
             int j = i - NUMBER_OF_OFFER_BUTTONS;
-            this.scrollOff = Mth.clamp((int) ((double) this.scrollOff - pDelta), 0, j);
+            this.scrollOff = Mth.clamp((int) ((double) this.scrollOff - pScrollY), 0, j);
         }
 
         return true;

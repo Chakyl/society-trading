@@ -97,7 +97,7 @@ public class AutoTraderMenu extends AbstractContainerMenu {
 
     public String getTexture() {
         if (this.shop == null) return null;
-        return this.shop.texture();
+        return this.shop.shopAppearance().getTexture();
     }
 
     public Component getName() {

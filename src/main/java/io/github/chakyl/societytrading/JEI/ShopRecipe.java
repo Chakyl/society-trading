@@ -14,6 +14,6 @@ public class ShopRecipe {
         this.shopId = shop.shopID();
         this.shopName = shop.name();
         this.catalyst = shop.jeiCatalyst();
-        this.texture = shop.texture();
+        this.texture = shop.shopAppearance().getTexture();
     }
 }

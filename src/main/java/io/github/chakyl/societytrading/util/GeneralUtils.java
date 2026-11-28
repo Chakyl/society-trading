@@ -50,7 +50,7 @@ public class GeneralUtils {
     }
 
     public static void openShopMenu(Shop shop, ServerPlayer player, String shopID, UUID entityUUID, @Nonnull String previousSelector) {
-        if (shop.displayType().equals("image")) {
+        if (shop.shopAppearance().getDisplayType().equals("image")) {
             player.openMenu(
                     new SimpleMenuProvider((containerId, inventory, nPlayer) -> new ImageShopMenu(containerId, inventory, shopID, entityUUID, previousSelector), shop.name()),
                     buffer -> {
@@ -59,7 +59,7 @@ public class GeneralUtils {
                         buffer.writeUtf(previousSelector);
                     }
             );
-        } else if (shop.displayType().equals("thin")) {
+        } else if (shop.shopAppearance().getDisplayType().equals("thin")) {
             player.openMenu(
                     new SimpleMenuProvider((containerId, inventory, nPlayer) -> new ThinShopMenu(containerId, inventory, shopID, entityUUID, previousSelector), shop.name()),
                     buffer -> {

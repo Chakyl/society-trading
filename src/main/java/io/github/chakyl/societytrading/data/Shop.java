@@ -33,7 +33,6 @@ import java.util.Optional;
  *
  * @param shopID               The unique ID of the shop
  * @param name                 The display name of shop
- * @param texture              The resource location of the texture used for the shopkeeper
  * @param villagerProfession   Villager Profession that enables the shop screen to show when interacted
  * @param entity               Living entity that opens the shop screen to show when interacted
  * @param entityData           Data on the passed entity that must exist to open the shop
@@ -44,15 +43,14 @@ import java.util.Optional;
  * @param jeiCatalyst          Item used as a catalyst in JEI
  * @param stageRequired        KubeJs stage the player needs to have to see the shop
  * @param stageOverride        KubeJs stage that always allows the player to see the shop
- * @param displayType          Display type of the shop
  * @param seasonsRequired      Serene Seasons season to display the shop
  * @param trades               Trade object
  * @param randomSets           Sets of randomly rolled trades
  */
-public record Shop(String shopID, MutableComponent name, String texture, String villagerProfession,
+public record Shop(String shopID, MutableComponent name, ShopAppearance shopAppearance, String villagerProfession,
                    EntityType<? extends LivingEntity> entity, String entityData, TagKey<Block> blockTag,
                    Boolean hiddenFromSelector, Boolean hiddenFromAutoTrader, int selectorWeight, ItemStack jeiCatalyst,
-                   String stageRequired, String stageOverride, String displayType, List<String> seasonsRequired,
+                   String stageRequired, String stageOverride,  List<String> seasonsRequired,
                    ShopOffers trades, List<RandomSetShopOffers> randomSets) implements AbstractShop {
     public static final List<String> POSSIBLE_SEASONS = Arrays.asList("early_spring", "mid_spring", "late_spring", "early_summer", "mid_summer", "late_summer", "early_autumn", "mid_autumn", "late_autumn", "early_winter", "mid_winter", "late_winter");
     public static final List<String> POSSIBLE_RANDOM_STYLES = Arrays.asList("per_day", "per_player", "per_entity", "default");
@@ -119,20 +117,20 @@ public record Shop(String shopID, MutableComponent name, String texture, String 
     }));
 
     // Why 2? apparently you can only have 16 different fields. I know what I'm doing.
-    private record ShopData1(String shopID, Component name, String texture, String villagerProfession,
+    private record ShopData1(String shopID, Component name, ShopAppearance shopAppearance, String villagerProfession,
                              Optional<EntityType<? extends LivingEntity>> entity, String entityData,
                              Optional<TagKey<Block>> blockTag, Boolean hiddenFromSelector, Boolean hiddenFromAutoTrader,
                              int selectorWeight, ItemStack jeiCatalyst) {
     }
 
-    private record ShopData2(String stageRequired, String stageOverride, String displayType,
-                             List<String> seasonsRequired, ShopOffers trades, List<RandomSetShopOffers> randomSets) {
+    private record ShopData2(String stageRequired, String stageOverride, List<String> seasonsRequired,
+                             ShopOffers trades, List<RandomSetShopOffers> randomSets) {
     }
 
     private static final Codec<ShopData1> DATA1_CODEC = RecordCodecBuilder.create(inst -> inst.group(
             Codec.STRING.fieldOf("shop_id").forGetter(ShopData1::shopID),
             ComponentSerialization.CODEC.fieldOf("name").forGetter(ShopData1::name),
-            Codec.STRING.fieldOf("texture").forGetter(ShopData1::texture),
+            ShopAppearance.CODEC.fieldOf("appearance").forGetter(ShopData1::shopAppearance),
             Codec.STRING.optionalFieldOf("villager_profession", "").forGetter(ShopData1::villagerProfession),
             LIVING_ENTITY_CODEC.optionalFieldOf("entity").forGetter(ShopData1::entity),
             Codec.STRING.optionalFieldOf("entity_data", "").forGetter(ShopData1::entityData),
@@ -146,7 +144,6 @@ public record Shop(String shopID, MutableComponent name, String texture, String 
     private static final Codec<ShopData2> DATA2_CODEC = RecordCodecBuilder.create(inst -> inst.group(
             Codec.STRING.optionalFieldOf("stage_required", "").forGetter(ShopData2::stageRequired),
             Codec.STRING.optionalFieldOf("stage_override", "").forGetter(ShopData2::stageOverride),
-            Codec.STRING.optionalFieldOf("display_type", "default").forGetter(ShopData2::displayType),
             Codec.STRING.listOf().optionalFieldOf("seasons_required", List.of()).forGetter(ShopData2::seasonsRequired),
             SHOP_OFFERS_CODEC.optionalFieldOf("trades", new ShopOffers()).forGetter(ShopData2::trades),
             RANDOM_SET_CODEC.listOf().optionalFieldOf("random_sets", List.of()).forGetter(ShopData2::randomSets)
@@ -164,10 +161,10 @@ public record Shop(String shopID, MutableComponent name, String texture, String 
                         MutableComponent mutableName = shopData1.name() instanceof MutableComponent mutableComponent ? mutableComponent : shopData1.name().copy();
 
                         return Pair.of(new Shop(
-                                shopData1.shopID(), mutableName, shopData1.texture(), shopData1.villagerProfession(),
+                                shopData1.shopID(), mutableName, shopData1.shopAppearance(), shopData1.villagerProfession(),
                                 shopData1.entity().orElse(null), shopData1.entityData(), shopData1.blockTag().orElse(null),
                                 shopData1.hiddenFromSelector(), shopData1.hiddenFromAutoTrader(), shopData1.selectorWeight(), shopData1.jeiCatalyst(),
-                                shopData2.stageRequired(), shopData2.stageOverride(), shopData2.displayType(), shopData2.seasonsRequired(),
+                                shopData2.stageRequired(), shopData2.stageOverride(), shopData2.seasonsRequired(),
                                 shopData2.trades(), shopData2.randomSets()
                         ), p2.getSecond());
                     })
@@ -176,21 +173,20 @@ public record Shop(String shopID, MutableComponent name, String texture, String 
 
         @Override
         public <T> DataResult<T> encode(Shop input, DynamicOps<T> dynamicOps, T prefix) {
-            ShopData1 shopData1 = new ShopData1( input.shopID(), input.name(), input.texture(), input.villagerProfession(),Optional.ofNullable(input.entity()), input.entityData(), Optional.ofNullable(input.blockTag()), input.hiddenFromSelector(), input.hiddenFromAutoTrader(), input.selectorWeight(), input.jeiCatalyst());
-            ShopData2 shopData2 = new ShopData2(input.stageRequired(), input.stageOverride(), input.displayType(), input.seasonsRequired(),  input.trades(), input.randomSets());
+            ShopData1 shopData1 = new ShopData1(input.shopID(), input.name(), input.shopAppearance(), input.villagerProfession(), Optional.ofNullable(input.entity()), input.entityData(), Optional.ofNullable(input.blockTag()), input.hiddenFromSelector(), input.hiddenFromAutoTrader(), input.selectorWeight(), input.jeiCatalyst());
+            ShopData2 shopData2 = new ShopData2(input.stageRequired(), input.stageOverride(), input.seasonsRequired(), input.trades(), input.randomSets());
             DataResult<T> dataResult = DATA1_CODEC.encode(shopData1, dynamicOps, prefix);
             return dataResult.flatMap(t -> DATA2_CODEC.encode(shopData2, dynamicOps, t));
         }
     };
 
     public Shop(Shop other) {
-        this(other.shopID, other.name, other.texture, other.villagerProfession, other.entity, other.entityData, other.blockTag, other.hiddenFromSelector, other.hiddenFromAutoTrader, other.selectorWeight, other.jeiCatalyst, other.stageRequired, other.stageOverride, other.displayType, other.seasonsRequired, other.trades, other.randomSets);
+        this(other.shopID, other.name, other.shopAppearance, other.villagerProfession, other.entity, other.entityData, other.blockTag, other.hiddenFromSelector, other.hiddenFromAutoTrader, other.selectorWeight, other.jeiCatalyst, other.stageRequired, other.stageOverride, other.seasonsRequired, other.trades, other.randomSets);
     }
 
     public Shop validate(ResourceLocation key) {
         Preconditions.checkNotNull(this.shopID, "Invalid shop ID!");
         Preconditions.checkNotNull(this.name, "Invalid shop name!");
-        Preconditions.checkNotNull(this.texture, "Missing texture!");
         if (this.seasonsRequired != null) {
             this.seasonsRequired.forEach((season) -> {
                 if (!POSSIBLE_SEASONS.contains(season.replace("\"", ""))) {

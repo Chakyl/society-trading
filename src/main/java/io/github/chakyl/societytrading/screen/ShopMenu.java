@@ -7,6 +7,7 @@ import dev.ithundxr.createnumismatics.registry.NumismaticsTags;
 import dev.shadowsoffire.placebo.reload.DynamicHolder;
 import io.github.chakyl.societytrading.SocietyTrading;
 import io.github.chakyl.societytrading.data.Shop;
+import io.github.chakyl.societytrading.data.ShopAppearance;
 import io.github.chakyl.societytrading.data.ShopRegistry;
 import io.github.chakyl.societytrading.network.ClientBoundBalancePacket;
 import io.github.chakyl.societytrading.network.PacketHandler;
@@ -422,7 +423,7 @@ public class ShopMenu extends AbstractContainerMenu {
 
     public String getTexture() {
         if (this.shop == null) return null;
-        return this.shop.texture();
+        return this.shop.shopAppearance().getTexture();
     }
 
     public class ShopResultSlot extends Slot {
@@ -450,7 +451,8 @@ public class ShopMenu extends AbstractContainerMenu {
             long time = level.getGameTime();
             if (ShopMenu.this.lastSoundTime != time) {
                 ShopMenu.this.lastSoundTime = time;
-                level.playSound(null, player, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 0.2F, Mth.randomBetween(player.level().getRandom(), 1.2F, 0.0F));
+                ShopAppearance appearance = ShopMenu.this.shop.shopAppearance();
+                level.playSound(null, player, appearance.getPurchaseSound().getDelegate().value(), SoundSource.BLOCKS, appearance.getPurchaseSoundVolume(), Mth.randomBetween(player.level().getRandom(), appearance.isVaryPurchaseSound() ? 1.2F : 1F, appearance.isVaryPurchaseSound() ? 0.0F : 1F));
             }
 
             this.set(stack);

@@ -8,5 +8,4 @@ public sealed interface AbstractShop extends CodecProvider<Shop> permits Shop {
 
     Component name();
 
-    String texture();
 }
