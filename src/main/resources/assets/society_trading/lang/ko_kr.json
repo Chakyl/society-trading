@@ -1,0 +1,20 @@
+{
+  "block.society_trading.auto_trader": "자동 거래기",
+  "itemGroup.society_trading": "Society Trading",
+
+  "command.society_trading.wrong_id": "ID가 %s인 등록된 상점을 찾을 수 없습니다.",
+  "gui.society_trading.price": "$%s",
+  "gui.society_trading.hover_price_one": "가격: $%s",
+  "gui.society_trading.hover_price_two": "은행 계좌에서 차감",
+  "gui.society_trading.balance": "§0$%s",
+  "gui.society_trading.shop_selector.title": "상점",
+  "gui.society_trading.search_trades": "거래 검색",
+
+  "jei.society_trading.category.trades": "거래",
+  "jei.society_trading.category.shops": "상점",
+  "jei.society_trading.price": "$%s",
+  "jei.society_trading.seasons": "다음 계절에만 가능:",
+  "jei.society_trading.limit": "하루 제한: %",
+  "gui.society_trading.auto_trader.change_shop": "상점 변경",
+  "gui.society_trading.back_button": "뒤로"
+}
