@@ -2,7 +2,12 @@ package io.github.chakyl.societytrading.trading;
 
 import dev.latvian.mods.kubejs.core.PlayerKJS;
 import io.github.chakyl.societytrading.SocietyTrading;
+import net.minecraft.advancements.AdvancementHolder;
+import net.minecraft.advancements.AdvancementProgress;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import sereneseasons.api.season.SeasonHelper;
@@ -101,7 +106,8 @@ public class ShopOffer {
     }
 
     public boolean playerCanSee(Player player) {
-        if (player != null && SocietyTrading.KUBEJS_INSTALLED) {
+        if (player == null) return false;
+        if (SocietyTrading.KUBEJS_INSTALLED) {
             if (!this.stageOverride.isEmpty() && ((PlayerKJS) player).kjs$getStages().has(this.stageOverride)) {
                 return true;
             }
@@ -112,7 +118,7 @@ public class ShopOffer {
                 return false;
             }
         }
-        if (player != null && SocietyTrading.SERENE_SEASONS_INSTALLED) {
+        if (SocietyTrading.SERENE_SEASONS_INSTALLED) {
             if (!this.seasonsRequired.isEmpty() && !this.seasonsRequired.contains(SeasonHelper.getSeasonState(player.level()).getSubSeason().getSerializedName())) {
                 return false;
             }

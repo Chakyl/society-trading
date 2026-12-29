@@ -28,6 +28,7 @@ import java.util.List;
 import java.util.Objects;
 
 import static io.github.chakyl.societytrading.SocietyTrading.loc;
+import static io.github.chakyl.societytrading.util.ScreenUtils.truncateText;
 import static io.github.chakyl.societytrading.util.ShopData.formatPrice;
 
 @OnlyIn(Dist.CLIENT)
@@ -242,7 +243,7 @@ public class ImageShopScreen extends AbstractContainerScreen<ImageShopMenu> {
                     int lineLength = 102;
                     Component itemName = itemstack3.getHoverName();
                     boolean oneLine = this.font.split(itemName, lineLength).size() == 1;
-                    ScreenUtils.drawWordWrapShadow(pGuiGraphics, this.font, itemName.plainCopy().withStyle(ChatFormatting.WHITE), l + 4, j1 + (oneLine ? 4 : 0), lineLength, 16777215);
+                    ScreenUtils.drawWordWrapShadow(pGuiGraphics, this.font, Component.literal(truncateText(itemName.plainCopy().getString(), 32)).withStyle(ChatFormatting.WHITE), l + 4, j1 + (oneLine ? 4 : 0), lineLength, 16777215);
                     pGuiGraphics.pose().popPose();
                     k += TRADE_BUTTON_HEIGHT;
                     ++i1;

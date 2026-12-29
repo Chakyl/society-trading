@@ -14,6 +14,10 @@ public class ScreenUtils {
             pY += 9;
         }
     }
+    public static String truncateText(String text, int maxLength) {
+        if (text == null || text.length() <= maxLength - 3) return text;
+        return text.substring(0, maxLength - 3) + "...";
+    }
 
     public static int getSeasonOrder(String string) {
         switch (string) {

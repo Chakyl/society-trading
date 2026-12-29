@@ -61,6 +61,7 @@ public record Shop(String shopID, MutableComponent name, ShopAppearance shopAppe
             ItemStack.CODEC.optionalFieldOf("second_request", ItemStack.EMPTY).forGetter(ShopOffer::getCostB),
             ItemStack.CODEC.fieldOf("offer").forGetter(ShopOffer::getResult),
             ComponentSerialization.CODEC.optionalFieldOf("unlock_description", Component.empty()).forGetter(ShopOffer::getUnlockDescription),
+            // TODO: make restrictions a codec field so they can be shared: stage requirements, overrides, removed, season, and advancement
             Codec.STRING.optionalFieldOf("stage_required", "").forGetter(ShopOffer::getStageRequired),
             Codec.STRING.optionalFieldOf("stage_override", "").forGetter(ShopOffer::getStageOverride),
             Codec.STRING.optionalFieldOf("stage_removed", "").forGetter(ShopOffer::getStageRemoved),

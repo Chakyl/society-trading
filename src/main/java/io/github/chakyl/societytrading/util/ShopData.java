@@ -10,8 +10,12 @@ import io.github.chakyl.societytrading.data.ShopRegistry;
 import io.github.chakyl.societytrading.trading.RandomSetShopOffers;
 import io.github.chakyl.societytrading.trading.ShopOffer;
 import io.github.chakyl.societytrading.trading.ShopOffers;
+import net.minecraft.advancements.AdvancementHolder;
+import net.minecraft.advancements.AdvancementProgress;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.LivingEntity;
@@ -47,7 +51,6 @@ public class ShopData {
                 }
             }
             if (SocietyTrading.KUBEJS_INSTALLED) {
-
                 if (!shop.stageRequired().isEmpty() && !((PlayerKJS) player).kjs$getStages().has(shop.stageRequired())) {
                     flag = false;
                 }
